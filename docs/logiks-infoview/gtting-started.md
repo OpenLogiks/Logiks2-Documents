@@ -62,6 +62,30 @@ Supported source types:
 - `api`
 - `method`
 
+**API Source Example:**
+
+```json
+{
+  "source": {
+    "type": "api",
+    "endpoint": "/api/employees/details",
+    "method": "GET",
+    "refid": "#refid#"
+  }
+}
+```
+
+**Method Source Example:**
+
+```json
+{
+  "source": {
+    "type": "method",
+    "method": "fetchEmployeeDetails"
+  }
+}
+```
+
 ---
 
 ### 2. Add Fields
@@ -267,6 +291,27 @@ Example:
 }
 ```
 
-The component must be registered in the application's component registry.
+The component must be registered in the application's component registry. You can also pass `params` (supporting `#refid#` placeholders) which are forwarded to the component as `comp_params`.
+
+---
+
+### 9. Add Actions & Buttons
+
+You can add action buttons globally or scoped to specific groups using `buttons` or `infoview.actions`, with optional confirmation prompts via `lgksConfirm`:
+
+```json
+{
+  "infoview": {
+    "actions": {
+      "approveRecord": {
+        "label": "Approve",
+        "class": "btn btn-success",
+        "groups": ["Employment Details"],
+        "lgksConfirm": "Are you sure you want to approve this record?"
+      }
+    }
+  }
+}
+```
 
 ---

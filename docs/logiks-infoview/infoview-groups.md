@@ -194,6 +194,47 @@ Optional filter conditions used while fetching data.
 
 ---
 
+## queryid
+
+Optional pre-registered query ID used instead of `table` + `cols`.
+
+```json
+{
+  "queryid": "jlO3fzj9Oozo"
+}
+```
+
+---
+
+## orderby
+
+Optional SQL `ORDER BY` clause for sorting grid results.
+
+```json
+{
+  "orderby": "id desc"
+}
+```
+
+---
+
+## toolbar
+
+Configures grid toolbar visibility (`search`, `print`, `export`, `email`):
+
+```json
+{
+  "toolbar": {
+    "search": true,
+    "print": false,
+    "export": false,
+    "email": false
+  }
+}
+```
+
+---
+
 ## groupby
 
 Optional grouping configuration.
@@ -274,13 +315,14 @@ Hide a column from the grid.
 
 # Forms
 
-The `form` property defines how child records are created and edited.
+The `popup.form` (or `form`) property defines how child records are created and edited.
 
 Example:
 
 ```json
 {
-  "form": {
+  "popup.form": {
+    "title": "Add Topic",
     "source": {
       "type": "sql",
       "table": "quality_training_details",
@@ -289,14 +331,18 @@ Example:
         "id": "#refid#"
       }
     },
-    "fields": {}
+    "fields": {},
+    "button_labels": {
+      "submit": "Save",
+      "reset": "Reset",
+      "cancel": "Cancel"
+    },
+    "submit_msg": "Saved successfully"
   }
 }
 ```
 
-The form configuration uses the same structure as Logiks Forms.
-
-Refer to the Logiks Forms documentation for supported field types and field properties.
+The form configuration uses the same structure as Logiks Forms (and also supports `button_labels` as an object or array of `{ type, label, class, icon, hidden }`, plus `submit_msg` and `gotolink`).
 
 ---
 
@@ -359,13 +405,13 @@ Example:
 
 # Actions
 
-The `actions1` property defines toolbar actions.
+The `actions` property (or legacy `actions1`) defines toolbar actions for the grid.
 
 Example:
 
 ```json
 {
-  "actions1": {
+  "actions": {
     "addInfoRecord": {
       "label": "Add Record"
     }
@@ -383,7 +429,7 @@ Example:
 
 ```json
 {
-  "actions1": {
+  "actions": {
     "addInfoRecord": {
       "label": "Add Record"
     }

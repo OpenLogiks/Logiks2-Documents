@@ -155,14 +155,17 @@ Custom React components can be rendered inside an InfoView group.
       "analytics": {
         "label": "Analytics",
         "type": "component",
-        "component": "TrainingStatistics"
+        "component": "TrainingStatistics",
+        "params": {
+          "record_id": "#refid#"
+        }
       }
     }
   }
 }
 ```
 
-The value of `component` must match a component supplied through the InfoView `components` prop.
+The value of `component` must match a registered component in the host application. Optional `params` (with `#refid#` resolved) are passed to the component alongside `infoData`.
 
 ---
 
@@ -171,12 +174,19 @@ The value of `component` must match a component supplied through the InfoView `c
 ```json
 {
   "infoview": {
-    "template": "cards"
+    "template": "cards",
+    "groups": {
+      "summary": {
+        "label": "Summary",
+        "width": 6,
+        "row_span": 2
+      }
+    }
   }
 }
 ```
 
-Each group is rendered as a card.
+Each group is rendered as a card in a 12-column responsive grid. Use `width` (`1`–`12`) and `row_span` (`1`–`6`) to size individual cards.
 
 ---
 

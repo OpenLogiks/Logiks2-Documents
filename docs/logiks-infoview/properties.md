@@ -17,7 +17,7 @@ Supported source types:
 - `api`
 - `method`
 
-Example:
+Example (`sql`):
 
 ```json
 {
@@ -31,6 +31,82 @@ Example:
   }
 }
 ```
+
+- Optional `dbopsid` can be provided to use a pre-registered DBOps query ID.
+- `where` supports `"RAW"` values for raw SQL clauses (e.g., `"(type='customer' OR type='other')": "RAW"`).
+
+Example (`api`):
+
+```json
+{
+  "source": {
+    "type": "api",
+    "endpoint": "/api/employees/details",
+    "method": "GET",
+    "refid": "#refid#"
+  }
+}
+```
+
+Example (`method`):
+
+```json
+{
+  "source": {
+    "type": "method",
+    "method": "fetchEmployeeDetails"
+  }
+}
+```
+
+---
+
+### forcefill
+
+Auto-populates values (commonly session placeholders such as `#SESS_GUID#`, `#SESS_GROUP_NAME#`, `#SESS_COMP_ID#`, `#SESS_USER_ID#`).
+
+```json
+{
+  "forcefill": {
+    "guid": "#SESS_GUID#",
+    "groupuid": "#SESS_GROUP_NAME#"
+  }
+}
+```
+
+---
+
+### module_refid
+
+Module identifier passed to backend query/dbops endpoints and used for persistent field storage.
+
+```json
+{
+  "module_refid": "employee.infoview"
+}
+```
+
+---
+
+### buttons
+
+Top-level action buttons rendered at the InfoView or group level.
+
+```json
+{
+  "buttons": {
+    "approveRecord": {
+      "label": "Approve",
+      "class": "btn btn-success",
+      "groups": ["Employment Details"],
+      "lgksConfirm": "Are you sure you want to approve?"
+    }
+  }
+}
+```
+
+- `groups`: Optional array of group keys; if omitted, the button renders globally.
+- `lgksConfirm`: Optional confirmation prompt shown before executing the action.
 
 ---
 
@@ -108,9 +184,24 @@ Example:
 Typical usage:
 
 - Profile information
-- Photos
+- Photos (`type: "avatar"` or `"photo"` renders in a dedicated left-side media column)
 - Status
 - Summary details
+
+---
+
+### Field Properties
+
+Each entry inside `fields` supports:
+
+- `label`: Display label
+- `group`: Target group name (defaults to `"Info"`; use `"common"` for the top header)
+- `type`: `"text"`, `"textarea"`, `"email"`, `"phone"`, `"number"`, `"date"`, `"month"`, `"datetime-local"`, `"time"`, `"checkbox"`, `"radio"`, `"radioList"`, `"tags"`, `"json"`, `"richtextarea"`, `"markdown"`, `"codeeditor"` (supports `language`, `height`), `"file"`, `"attachment"`, `"camera"`, `"camera2"`, `"photo"`, `"avatar"`, `"geolocation"`, `"altitude"`, `"select"`, `"dataSelector"` (uses `groupid`), `"dataSelectorFromTable"` / `"dataSelectorFromUniques"` (`table`, `columns`, `where`, `orderby`, `valueKey`, `labelKey`, `groupKey`), `"dataMethod"` (`method`), `"suggest"` / `"autocomplete"`
+- `width`: Grid column span `1`–`12` (default `6`)
+- `hidden`, `disabled`, `readOnly`, `default`
+- `vmode`: `"view"` or `"edit"` (`"edit"` fields are skipped during `create`)
+- `nodb` / `nosave`: Excludes the field from save payloads
+- `autocomplete` / `ajaxchain`: Populates target fields or cascades dependent dropdown options
 
 ---
 
@@ -172,6 +263,12 @@ Each group is rendered as a separate Tab, Card, or Accordion section depending o
 
 ---
 
+### actions
+
+Defines action buttons under `infoview.actions`. Works identically to root `buttons` and supports `label`, `class`, `icon`, `groups` scoping, and `lgksConfirm`.
+
+---
+
 ## Group Properties
 
 ### label
@@ -194,6 +291,7 @@ Defines how the group is rendered.
 
 Supported values:
 
+- `fields` *(default for auto-grouped fields)*
 - `module`
 - `component`
 
@@ -203,7 +301,7 @@ Supported values:
 
 ### width
 
-Controls the width allocated to the group.
+Controls the column span (`1`–`12`, default `12`) allocated to the group in `cards` layout (and field column span in `single` mode).
 
 ```json
 {
@@ -215,6 +313,26 @@ Controls the width allocated to the group.
 
 ---
 
+### row_span
+
+Controls the vertical row span (`1`–`6`, default `1`) of a card in `cards` layout.
+
+```json
+{
+  "training_topics": {
+    "row_span": 2
+  }
+}
+```
+
+---
+
+### hidden
+
+When `true` in `tab`, `tableft`, or `tabright` layouts, moves the group into an **Others** dropdown menu.
+
+---
+
 ### component
 
 Used when rendering a custom component.
@@ -223,14 +341,15 @@ Used when rendering a custom component.
 {
   "analytics": {
     "type": "component",
-    "component": "TrainingStatistics"
+    "component": "TrainingStatistics",
+    "params": {
+      "record_id": "#refid#"
+    }
   }
 }
 ```
 
-The value of `component` must match a component supplied through the InfoView `components` prop.
-
-If a matching component is found, it is rendered inside the group.
+The value of `component` must match a component registered in the host application. Optional `params` (with `#refid#` replaced) are passed as `comp_params` alongside `infoData`.
 
 ---
 
@@ -352,6 +471,35 @@ Optional filter conditions used while fetching data.
   "where": {
     "quality_training_id": "#refid#",
     "blocked": "false"
+  }
+}
+```
+
+---
+
+### queryid
+
+Optional pre-registered query ID used instead of `table` + `cols`.
+
+---
+
+### orderby
+
+Optional SQL `ORDER BY` clause (e.g., `"id desc"`).
+
+---
+
+### toolbar
+
+Controls grid toolbar actions (`search`, `print`, `export`, `email`):
+
+```json
+{
+  "toolbar": {
+    "search": true,
+    "print": false,
+    "export": false,
+    "email": false
   }
 }
 ```
