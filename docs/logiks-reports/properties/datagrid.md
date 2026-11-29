@@ -168,3 +168,33 @@ Example: Fixed value
   }
 }
 ```
+
+### weight
+
+Controls column display order (lower weights appear first; also used by browser local overrides).
+
+### exportRaw
+
+Set `"exportRaw": true` to export the raw underlying cell value instead of the formatted display value.
+
+### aggregate
+
+Adds column-level summary totals in `table` view (controlled by top-level `aggregatePosition`: `"top"`, `"bottom"`, or `"both"`).
+
+```json
+"salary": {
+  "label": "Salary",
+  "aggregate": {
+    "type": "SUM",
+    "label": "Total Salary",
+    "format": {
+      "type": "number",
+      "decimals": 2,
+      "compact": false,
+      "locale": "en-IN"
+    }
+  }
+}
+```
+
+Supported `aggregate.type` values: `"COUNT"`, `"SUM"`, `"AVG"`, `"MAX"`, `"MIN"`, custom expressions, or custom method names.

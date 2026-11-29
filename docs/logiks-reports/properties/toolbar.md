@@ -10,8 +10,8 @@ The toolbar provides quick access to common actions like:
 - Search
 - Print
 - Email
-- Export: Supported format "pdf", "csv", "xml", "htm", "img"
-- Export All
+- Export: Supported formats `"pdf"`, `"csv"`, `"xml"`, `"htm"`, `"img"`, `"csvdown"`, `"all"`, `"server"`
+- Print Request (`printRequest`)
 
 You can enable or disable these features using the `toolbar` configuration.
 
@@ -24,8 +24,7 @@ Example:
   "search": true,
   "print": true,
   "email": false,
-  "export": ["pdf", "csv"] || true,
-  "exportAll": true
+  "export": ["pdf", "csv", "xml", "htm", "img", "csvdown", "all", "server"]
 }
 ```
 

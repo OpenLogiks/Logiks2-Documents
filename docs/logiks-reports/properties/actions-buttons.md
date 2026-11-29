@@ -214,6 +214,29 @@ Example:
     }
 ```
 
+### **Overflow Menu (`buttons.more`) & Conditional Visibility**
+
+Use `"more"` inside `buttons` to group secondary row actions into a 3-dot dropdown menu, and pair `rules.row_class` with selector-based `class` rules to conditionally hide buttons per row:
+
+```json
+"buttons": {
+  "forms@users.edit/{id}": {
+    "label": "Edit",
+    "icon": "fa fa-pencil",
+    "class": "[tr:not(.can-edit)_&]:hidden"
+  },
+  "more": {
+    "api@users.delete": {
+      "label": "Delete",
+      "icon": "fa fa-trash",
+      "lgksConfirm": "Are you sure you want to delete {name}?"
+    }
+  }
+}
+```
+
+> **Note:** `{field}` placeholders are also resolved inside `lgksConfirm`, `lgksPrompt`, and `lgksAlert`.
+
 ## What This Solves
 
 This section now answers:

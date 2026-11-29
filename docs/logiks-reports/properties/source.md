@@ -64,32 +64,37 @@ Please check below link for other options and example for SQL
 
 #### [Sample Examples](../../references/sql)
 
-### 2. Method
+### 2. Method (Legacy / Custom Formatters & Handlers)
 
-Here the data is fetched using a method. The method gets triggered when the Report is loaded.
-
-```json
-  "source": {
-    "type": "method",
-    "method": "handleCreateAction"
-  }
-```
+> **Runtime Note:** In the current `Reports` component, `fetchData` supports `"sql"`, `"api"`, and inline `rows`. `source.type: "method"` is not executed by `fetchData`; use the `methods` prop (or sibling `.js` file) for custom column formatters and action/button click handlers.
 
 ### 3. API
 
-The data can be loaded directly from the external API.
+The data can be loaded directly from an external API. Use **lowercase** `"api"`:
 
 ```json
-    "source": {
-        "type": "API",
-        "method": "post",
-        "url": "https://ai.smartinfologiks.com/api/users",
-        "params": {
-            "name": "John Doe",
-            "email": "8K0oJ@example.com"
-        }
-        "headers": {
-            "Authorization": "Bearer TOKEN",
-        },
-    }
+"source": {
+  "type": "api",
+  "method": "post",
+  "url": "/api/users",
+  "response": "results",
+  "defaultFilters": {},
+  "headers": {
+    "Authorization": "Bearer TOKEN",
+    "Content-Type": "application/json"
+  }
+}
+```
+
+- `response` (optional): dot-separated path to extract data from the API response (defaults to `"data"`). When set, the runtime reads `responseData.data`, `responseData.page`, and `responseData.max`.
+- `defaultFilters` (optional): object of default filter key/value pairs merged into every request.
+
+### 4. Inline Static Rows (`rows`)
+
+For static datasets, you can omit `source` and pass an array directly at the top level:
+
+```json
+"rows": [
+  { "id": 1, "name": "John Doe", "status": "active" }
+]
 ```

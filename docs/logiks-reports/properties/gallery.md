@@ -8,6 +8,8 @@ title: Gallery
 Defines how data is displayed in gallery view.
 
 > **Note:** The `datagrid` object is required along with `gallery`, as gallery items are derived from the data columns defined in the datagrid.
+>
+> **Runtime Note:** In the current `GalleryView` implementation, `colmap` and `colormap` are read from `config.cards`. Include `"cards": { "colmap": { ... } }` when using `"template": "gallery"`.
 
 ## Example
 
