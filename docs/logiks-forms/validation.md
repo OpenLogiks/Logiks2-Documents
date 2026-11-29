@@ -5,16 +5,7 @@ title: Validation
 
 # Validation
 
-Perfect — this is exactly what was missing: **Validation Documentation**
-I’ll convert your JSON into a clean, production-ready doc section.
-
----
-
-## Validation in Logiks Forms
-
-Validation in Logiks Forms is defined using the `validate` property inside each field.
-
-It ensures that user input meets specific rules before submission.
+Validation in Logiks Forms is defined using the `validate` property inside each field, combined with `required: true` when needed. It ensures that user input meets specific rules before submission.
 
 ---
 
@@ -22,24 +13,27 @@ It ensures that user input meets specific rules before submission.
 
 ```json
 "field_name": {
+  "label": "Field Label",
   "type": "text",
+  "required": true,
   "validate": {
-    "rule": value
+    "rule": true
   }
 }
 ```
 
 ---
 
-## Example (Reference)
-
-From your sample config :
+## Example
 
 ```json
-{
-  "name": "email",
+"email": {
+  "label": "Email",
   "type": "email",
-  "validate": { "email": true }
+  "required": true,
+  "validate": {
+    "email": true
+  }
 }
 ```
 
@@ -59,7 +53,7 @@ From your sample config :
 
 ---
 
-## 2. Numeric Validation
+## 2. Numeric & Float Validation
 
 ```json
 "validate": {
@@ -67,11 +61,11 @@ From your sample config :
 }
 ```
 
-- Allows only numbers
+- `numeric` or `number`: Allows only numbers (`Yup.number()`).
 
 ---
 
-## 3. Decimal Validation
+## 3. Decimal / Float Validation
 
 ```json
 "validate": {
@@ -79,8 +73,7 @@ From your sample config :
 }
 ```
 
-- Allows decimal values
-- Limits decimal places (e.g., 2 → 12.34)
+- `decimal` or `float`: Allows decimal values; when a number is provided (e.g. `2`), formats/rounds to that many decimal places.
 
 ---
 
@@ -170,6 +163,20 @@ From your sample config :
 
 ---
 
+## 11. Date, Time & Timesec Validation (Text Fields)
+
+```json
+"validate": {
+  "date": true
+}
+```
+
+- `date`: Validates `dd/MM/yyyy` or `dd-MM-yyyy` on text fields. (Note: `type: "date"` uses native `<input type="date">` in `YYYY-MM-DD` format.)
+- `time`: Matches `HH:MM` or `HH-MM`.
+- `timesec`: Matches `HH:MM:SS`.
+
+---
+
 # Combining Multiple Validations
 
 You can apply multiple rules together:
@@ -204,10 +211,9 @@ You can apply multiple rules together:
 # Example Form Snippet
 
 ```json
-{
-  "name": "username",
-  "type": "text",
+"username": {
   "label": "Username",
+  "type": "text",
   "required": true,
   "validate": {
     "alphanumeric": true,
@@ -216,20 +222,5 @@ You can apply multiple rules together:
   }
 }
 ```
-
----
-
-# Where This Fits
-
-Add this file to your docs:
-
-```bash
-forms/validation.md
-```
-
-And link it from:
-
-- `field-types.md`, refer [Validation Section](/logiks-forms/validation/)
-- `getting-started.md`, refer [Getting Started](/logiks-forms/getting-started/)
 
 ---

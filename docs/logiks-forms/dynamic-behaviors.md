@@ -15,11 +15,15 @@ title: Dynamic Behaviors
 
 ## Ajax Chain
 
+`ajaxchain` refreshes one or more target fields when the controlling field changes. It accepts either a **single object** `{ "target": "...", "src": { ... } }` or an **array of objects** `[{ "target": "...", "src": { ... } }]`. `src` supports API (`type: "api"`), inline SQL (`table`/`columns`/`where`), or `queryid`.
+
 ```json id="ajax-chain"
 "ajaxchain": {
+  "target": "state_id",
   "src": {
-    "endpoint": "/states",
-    "refid": "{country}"
+    "type": "api",
+    "method": "GET",
+    "endpoint": "/states"
   }
 }
 ```
@@ -94,9 +98,8 @@ Same goes for `sector_id` and `project_id`.
 
 ## Autocomplete Mapping
 
-This is an example of how autocomplete can be mapped to another field, where parent values changes the autocomplete code will get trigger. Here the sql query will be executed whenerver `profile_id` changes.
-The `src` in the `autocomplete` object can have object which may refer to sql or api.
-So the 2 possible objects for `src` are
+This is an example of how an `autocomplete` object can auto-populate one or more comma-separated `target` fields (e.g. `"org_id"` or `"org_id,email"`) whenever the parent field (`profile_id`) changes.
+The `src` in the `autocomplete` object can refer to SQL (`table`/`columns`/`where` or `queryid`) or API (`type: "api"`).
 
 Example 1 where sql is used
 
@@ -113,10 +116,10 @@ Example 1 where sql is used
 Example 2 where api is used
 
 ```json
-"src":{
+"src": {
   "type": "api",
-  "endpoint": "/api/services/eofficeGlobal/get_organization"
-  "parameter": { "company_id": "company_code_id" },
+  "endpoint": "/api/services/eofficeGlobal/get_organization",
+  "parameter": { "company_id": "company_code_id" }
 }
 ```
 
@@ -137,7 +140,7 @@ Parameter can be string or object. If string, which will be the `key` value form
 			"orderBy":"full_name asc",
 			"no-option": "Select Dealer",
 			"required": true,
-			"seacrh": true,
+			"search": true,
 			"autocomplete":{
 				"target":"org_id",
 				"src":{

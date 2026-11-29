@@ -226,19 +226,21 @@ Dropdown selection field.
 
 Supports:
 
-- search
-- multiple
-- dynamic source
-- grouping
-- ajaxchain
+- `search` (searchable dropdown; with `table`/`queryid` triggers debounced backend `LIKE` search)
+- `multiple` (multi-select)
+- `inline` (`inline: true` for inline searchable/multi-select)
+- dynamic source (`source`, `table`/`columns`, or `queryid`)
+- grouping (`groupKey`)
+- `ajaxchain`
 
 Properties:
 
-- options
-- source
-- valueKey
-- labelKey
-- groupKey
+- `options`, `options_top`, `options_bottom`
+- `source`
+- `valueKey` (default `"value"`)
+- `labelKey` (default `"title"`)
+- `groupKey`
+- `no-option` (placeholder text, or `"false"` to auto-select the first option)
 
 The select field can have data from various sources [more info](/logiks-forms/data-sources).
 
@@ -275,8 +277,8 @@ Example of `radio`, where options are fetched from a table
 }
 ```
 
-Example 2 of `radio`, where options are provided and a function is attached on `onchange` event. This function is called a attaching scripts to the form and these are defined in another file which has same name as the form file but the extension is `js`
-Example if user.json defines the following then the function `countPerson` will be defined in the file `user.js` which resides in the same directory of forms.
+Example 2 of `radio`, where options are provided and a function is attached on the `onChange` event. These handlers are defined in a sibling `.js` file with the same basename as the form JSON.
+For example, if `user.json` defines the following, the function `countPerson` is defined in `user.js` in the same directory.
 
 ```json
 "gender": {
@@ -289,7 +291,7 @@ Example if user.json defines the following then the function `countPerson` will 
         "unknown": "Unknown"
     },
     "required": false,
-    "onchange": "countPerson",
+    "onChange": "countPerson",
     "width": 12
 }
 ```
@@ -386,9 +388,9 @@ Complex Example with ajaxchain
 }
 ```
 
-### `dataSelectorFromUnique`
+### `dataSelectorFromUniques`
 
-This is same as dataSelectorFromTable
+Same as `dataSelectorFromTable` (always use the plural `dataSelectorFromUniques`).
 Refer to [dataSelectorFromTable](/logiks-forms/field-types/#dataselectorfromtable)
 
 ## Advanced Fields
@@ -455,6 +457,59 @@ Support JSON format of the data.
 }
 ```
 
+### `markdown`
+
+Markdown editor field. Supports `height` (default `300`) and `placeholder`.
+
+```json
+"notes_md": {
+    "label": "Markdown Notes",
+    "type": "markdown",
+    "height": 300,
+    "width": 12
+}
+```
+
+### `codeeditor`
+
+Monaco code editor field. Supports `height` (default `300`), `language` (default `"javascript"`), and `theme` (default `"vs-dark"`).
+
+```json
+"script_code": {
+    "label": "Script",
+    "type": "codeeditor",
+    "language": "javascript",
+    "theme": "vs-dark",
+    "height": 300,
+    "width": 12
+}
+```
+
+### `altitude`
+
+Captures device altitude using the browser Geolocation API (auto-fetched on mount + manual refresh button).
+
+```json
+"altitude": {
+    "label": "Altitude",
+    "type": "altitude",
+    "width": 6
+}
+```
+
+### `component`
+
+Renders a registered custom React component matching `field.component`.
+
+```json
+"custom_widget": {
+    "label": "Custom Widget",
+    "type": "component",
+    "component": "MyCustomComponent",
+    "width": 12
+}
+```
+
 ### `geolocation`
 
 ```json
@@ -507,79 +562,77 @@ Hides the field from the form view.
 
 ### `file`
 
-gives option to upload multiple files, supports only image types
+Gives option to upload files (and multiple files when `multiple: true`). Supports `accept`, `multiple`, `max` (max number of files), `file_size` (max size in bytes), and `bucket`.
 
 ```json
-  "file": {
-    "label": "Pan ID",
-    "type": "file",
-    "required": true,
-    "width": 4,
-    "accept": "image/_",
-    "multiple": true, // allow multiple files
-    "max": 5, // max number of files
-    "file_size": 10000000 // max file size in Bytes
-  },
+"file": {
+  "label": "Pan ID",
+  "type": "file",
+  "required": true,
+  "width": 4,
+  "accept": "image/*",
+  "multiple": true,
+  "max": 5,
+  "file_size": 10000000
+}
 ```
 
 ### `attachment`
 
-gives option to upload multiple files, same as `file`, supports all file types
+Same as `file`, typically configured to accept all document/media types.
 
 ```json
-  "file": {
-    "label": "Pan ID",
-    "type": "attachment",
-    "required": true,
-    "width": 4,
-    "accept": "image/_, audio/_, video/_, application/_, text/\*, application/pdf",
-    "multiple": true, // allow multiple files
-    "max": 5, // max number of files
-    "file_size": 10000000 // max file size in Bytes
-  },
+"attachment_file": {
+  "label": "Attachments",
+  "type": "attachment",
+  "required": true,
+  "width": 4,
+  "accept": "image/*, audio/*, video/*, application/*, text/*, application/pdf",
+  "multiple": true,
+  "max": 5,
+  "file_size": 10000000
+}
 ```
 
 ### `avatar`
 
-supports only image and Create avatar UI for the uploaded file
+Supports image uploads with an avatar preview UI.
 
 ```json
-  "file": {
-    "label": "Pan ID",
-    "type": "avatar",
-    "required": true,
-    "width": 4,
-    "accept": "",
-    "multiple": true, // allow multiple files
-    "max": 5, // max number of files
-    "file_size": 10000000 // max file size in Bytes
-  },
+"avatar_img": {
+  "label": "Avatar",
+  "type": "avatar",
+  "required": true,
+  "width": 4,
+  "multiple": true,
+  "max": 5,
+  "file_size": 10000000
+}
 ```
 
 ### `photo`
 
-supports only image
+Supports image uploads with photo preview UI.
 
 ```json
-  "file": {
-    "label": "Pan ID",
-    "type": "photo",
-    "required": true,
-    "width": 4,
-    "accept": "",
-    "multiple": true, // allow multiple files
-    "max": 5, // max number of files
-    "file_size": 10000000 // max file size in Bytes
-  }
+"photo_img": {
+  "label": "Photo",
+  "type": "photo",
+  "required": true,
+  "width": 4,
+  "multiple": true,
+  "max": 5,
+  "file_size": 10000000
+}
 ```
-
-### `image`
 
 ### `camera`
 
-Supports file update
+Image capture/upload field (`accept: "image/*"`).
 
 ### `camera2`
+
+Strict rear-camera image capture (`accept: "image/*"`, `capture: "environment"`).
 
 ---
 
@@ -601,24 +654,28 @@ Disables the field.
 "disabled": true
 ```
 
-### `nodb`
+### `nodb` / `nosave`
 
-Does not store the field in the database.
+Does not store the field in the database (stripped from the submitted payload and excluded from bulk-upload CSVs).
 
 ```json
 "nodb": true
 ```
 
+### `readOnly`
+
+Makes the field read-only (note camelCase `readOnly`).
+
+```json
+"readOnly": true
+```
+
 ### `vmode`
 
-View Mode, when set to `edit` the field is visible in edit mode
+View Mode. When set to `"edit"`, the field is excluded in `create`/`clone` mode and visible only in `edit` mode. When set to `"view"`, it is excluded from form editing.
 
 ```json
 "vmode": "edit"
 ```
 
 ---
-
-```
-
-```
