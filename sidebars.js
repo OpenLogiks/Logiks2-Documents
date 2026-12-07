@@ -115,6 +115,45 @@ const sidebars = {
         "logiks-forms/examples",
       ],
     },
+    {
+      type: "category",
+      label: "Logiks Multiforms",
+      items: [
+        "logiks-multiforms/intro",
+        "logiks-multiforms/getting-started",
+        "logiks-multiforms/data-sources",
+        "logiks-multiforms/field-types",
+        "logiks-multiforms/dynamic-behaviors",
+        "logiks-multiforms/properties",
+        "logiks-multiforms/examples",
+      ],
+    },
+    {
+      type: "category",
+      label: "Logiks Multiforms",
+      items: [
+        "logiks-multiforms/intro",
+        "logiks-multiforms/getting-started",
+        "logiks-multiforms/data-sources",
+        "logiks-multiforms/field-types",
+        "logiks-multiforms/properties",
+        "logiks-multiforms/cascading-and-filters",
+        "logiks-multiforms/examples",
+      ],
+    },
+    {
+      type: "category",
+      label: "Logiks Multiforms",
+      items: [
+        "logiks-multiforms/intro",
+        "logiks-multiforms/getting-started",
+        "logiks-multiforms/data-sources",
+        "logiks-multiforms/field-types",
+        "logiks-multiforms/dynamic-behaviors",
+        "logiks-multiforms/properties",
+        "logiks-multiforms/examples",
+      ],
+    },
 
     {
       type: "category",
@@ -124,7 +163,15 @@ const sidebars = {
     {
       type: "category",
       label: "Logiks Dashboard",
-      items: ["module-guide/dashboards/mg-dashboards-intro"],
+      items: [
+        "logiks-dashboard/intro",
+        "logiks-dashboard/getting-started",
+        "logiks-dashboard/data-sources",
+        "logiks-dashboard/card-types",
+        "logiks-dashboard/filters",
+        "logiks-dashboard/properties",
+        "logiks-dashboard/examples",
+      ],
     },
     {
       type: "category",
